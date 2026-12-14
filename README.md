@@ -62,7 +62,7 @@ A port of **Anarch** (an open-source Doom-like FPS by [drummyfish](https://gitla
 
 ---
 
-## Build Instructions (PlatformIO / pioarduino)
+## Building From Source
 
 ### 1. Build & Flash via USB-C
 1. Open the project folder in **VS Code** or **VSCodium** with the **PlatformIO** (or **pioarduino**) extension installed.
