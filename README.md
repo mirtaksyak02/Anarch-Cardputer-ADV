@@ -31,7 +31,7 @@ A port of **Anarch** (an open-source Doom-like FPS by [drummyfish](https://gitla
 | **`A` / `D`** | Turn Left / Right |
 | **`.` + `A` / `D`** | Strafe Left / Right |
 | **`.` + `E` / `S`** | Look Up / Down (when `look 1` or `2` is enabled) |
-| **`,`** | Fire / Melee (`Action A`) |
+| **`,`** | Fire |
 | **`L`** | Jump |
 | **`/` + `A` / `D`** | Switch Weapon (Previous / Next) |
 | **`;`** | Toggle Level Map (`;`, `.`, or `ESC` to close) |
