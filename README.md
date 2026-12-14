@@ -8,8 +8,7 @@ A port of **Anarch** (an open-source Doom-like FPS by [drummyfish](https://gitla
 ## Changelog (Cardputer ADV Enhancements)
 
 - **Cardputer ADV Keyboard Support (`TCA8418`):** Adapted input handling for the Cardputer ADV keyboard matrix and fixed simultaneous multi-key presses.
-- **60 FPS Cap Unlock:** Raising the FPS limit from 30 to 60.
-- **Performance Optimization (`-O3`):** Enabled the `-O3` compiler optimization flag, boosting in-game framerate by ~20% (from 33 up to 41 FPS) with a ~16% increase in binary size.
+- **60 FPS Cap Unlock** + **Performance Optimization (`-O3`):** Raising the FPS limit from 30 to 60 + Enabled the `-O3` compiler optimization flag, boosting in-game framerate by ~20% (from 33 up to 41 FPS) with a ~16% increase in binary size.
 - **Audio & Chiptune Music (`ES8311`):** Implemented real-time 8-bit sound effects and built-in chiptune music playback via `M5Cardputer.Speaker` (works on both the built-in speaker and the 3.5 mm headphone jack).
 - **Gyroscope Aiming (`BMI270`):** Added optional gyroscope camera control (`gyro 0 / 1` toggle in `Options`) for horizontal turning and vertical free-look (`look 2`).
 - **Scrollable & Circular Menus:** Added a 4-item scrolling window and infinite wrap-around navigation so long menus never clip off the `240×135` display.
@@ -17,7 +16,7 @@ A port of **Anarch** (an open-source Doom-like FPS by [drummyfish](https://gitla
 - **Dedicated Jump Key (`L`):** Rebound jump from `/` to `L` so switching weapons with `/ + A/D` no longer triggers accidental jumps.
 - **Toggleable Map (`;`):** Changed map viewing from hold-to-view to a single-press toggle (press `;`, `.`, or `ESC` again to close the map without triggering the pause menu).
 - **Revamped Menu Layout (`Options` & `About`):** Added `About` and `Options` submenus, moving all settings into `Options` for a cleaner, compact main and pause menu.
-- **Persistent Volume Control (`0–9`):** Added an in-game master volume setting (`Options → volume`) adjustable with `A` / `D` and saved in EEPROM across reboots.
+- **Persistent Volume Control (`0–9`):** Added an in-game master volume setting (`Options -> volume`) adjustable with `A` / `D` and saved in EEPROM across reboots.
 - **FPS Counter (`fps 0 / 1`):** Added an optional real-time FPS overlay in the top-right corner toggled via `Options`.
 - **Improved Story Text Readability:** Scaled up the font size by x1.5 in the intro and outro screens.
 ---
