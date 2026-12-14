@@ -31,10 +31,10 @@ A port of **Anarch** (an open-source Doom-like FPS by [drummyfish](https://gitla
 | **`A` / `D`** | Turn Left / Right |
 | **`.` + `A` / `D`** | Strafe Left / Right |
 | **`.` + `E` / `S`** | Look Up / Down (when `look 1` or `2` is enabled) |
-| **`,` (Comma)** | Fire / Melee (`Action A`) |
+| **`,`** | Fire / Melee (`Action A`) |
 | **`L`** | Jump |
 | **`/` + `A` / `D`** | Switch Weapon (Previous / Next) |
-| **`;` (Semicolon)** | Toggle Level Map (`;`, `.`, or `ESC` to close) |
+| **`;`** | Toggle Level Map (`;`, `.`, or `ESC` to close) |
 | **`` ` `` / `~` (`ESC`)** | Open Pause Menu |
 | **Gyroscope** | Tilt/turn device to aim (when `gyro 1` is enabled) |
 
@@ -43,8 +43,8 @@ A port of **Anarch** (an open-source Doom-like FPS by [drummyfish](https://gitla
 | Key | Action |
 | :--- | :--- |
 | **`E` / `S`** | Navigate Menu Up / Down |
-| **`,` (Comma)** | Select / Toggle Option |
 | **`A` / `D`** | Change Level (`play`) or Adjust Volume (`0–9`) |
+| **`,`** | Select / Toggle Option |
 | **`.`** or **`` ` `` / `~` (`ESC`)** | Back / Close Submenu |
 | **`A`** *(Level Complete screen)* | Continue Without Saving |
 | **`D`** *(Level Complete screen)* | Save Progress & Continue to Next Level |
@@ -71,7 +71,7 @@ To generate a single merged `.bin` image (including bootloader and partition tab
 pio pkg exec -p tool-esptoolpy -- esptool.py --chip esp32s3 merge_bin -o Anarch_ADV_v1.01d-f_m5burner.bin --flash_mode dio --flash_size 8MB 0x0 .pio\build\m5stack-cardputer-adv\bootloader.bin 0x8000 .pio\build\m5stack-cardputer-adv\partitions.bin 0x10000 .pio\build\m5stack-cardputer-adv\firmware.bin
 ```
 
-*(Windows PowerShell alternative if `pio` is not in your system `PATH`):*
+*(PowerShell alternative if `pio` is not in your system `PATH`):*
 ```powershell
 & "\$env:USERPROFILE\.platformio\penv\Scripts\pio.exe" pkg exec -p tool-esptoolpy -- esptool.py --chip esp32s3 merge_bin -o Anarch_ADV_v1.01d-f_m5burner.bin --flash_mode dio --flash_size 8MB 0x0 .pio\build\m5stack-cardputer-adv\bootloader.bin 0x8000 .pio\build\m5stack-cardputer-adv\partitions.bin 0x10000 .pio\build\m5stack-cardputer-adv\firmware.bin
 ```
