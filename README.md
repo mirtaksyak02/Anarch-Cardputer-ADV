@@ -1,143 +1,89 @@
-# Anarch - M5 Cardputer port
-- [ESPboy project details](www.espboy.com)
-- [Original Anarch code](https://gitlab.com/drummyfish/anarch)
-- ESPboy digital music and sound FX player by [Shiru](https://www.patreon.com/shiru8bit/posts)
-
-Input : 
-  /*
-  
-  e = up
-  
-  s = down
-  
-  d = right
-  
-  a = left
-
-  , = A - fire
-  
-  . = B - cancel
-  
-  / = C - jump
-  
-  ; = MAP
-  
-  */
-
-## What Works
-- fast rendering to cardputer display via draw bitmap
-- cardputer input mapped to anarch input
-- plays nicely with m5launcher
-## TODO
-- sounds
-- saves
-- rendering optimisations
-- size optimisations
-
+# Anarch - M5Stack Cardputer ADV Port
 ![](media/logo_big.png)
 
-*extremely small, completely public domain, no-dependency, no-file,
-portable suckless anarcho-pacifist from-scratch 90s-style Doom clone that runs
-everywhere, made for the benefit of all living beings*
+A port of **Anarch** (an open-source Doom-like FPS by [drummyfish](https://gitlab.com/drummyfish/anarch)) adapted and enhanced for the **M5Stack Cardputer ADV**.
 
-[website](https://drummyfish.gitlab.io/anarch) - [trailer](https://libre.video/videos/watch/c968774a-c12d-46d6-8851-0c578ffa8dcb) - [play in browser](https://drummyfish.gitlab.io/anarch/bin/web/anarch.html) - [itch.io](https://drummyfish.itch.io/anarch)
+---
 
-![](media/3screens.png)
+## Changelog (Cardputer ADV Enhancements)
 
-![](media/anarch.mp4)
+- **Cardputer ADV Keyboard Support (`TCA8418`):** Adapted input handling for the Cardputer ADV keyboard matrix and fixed simultaneous multi-key presses.
+- **60 FPS Cap Unlock:** Raising the FPS limit from 30 to 60.
+- **Performance Optimization (`-O3`):** Enabled the `-O3` compiler optimization flag, boosting in-game framerate by ~20% (from 33 up to 41 FPS) with a ~16% increase in binary size.
+- **Audio & Chiptune Music (`ES8311`):** Implemented real-time 8-bit sound effects and built-in chiptune music playback via `M5Cardputer.Speaker` (works on both the built-in speaker and the 3.5 mm headphone jack).
+- **Gyroscope Aiming (`BMI270`):** Added optional gyroscope camera control (`gyro 0 / 1` toggle in `Options`) for horizontal turning and vertical free-look (`look 2`).
+- **Scrollable & Circular Menus:** Added a 4-item scrolling window and infinite wrap-around navigation so long menus never clip off the `240×135` display.
+- **Dedicated Pause Key (`ESC`):** Rebound the pause menu trigger from `S + /` to the standalone `` ` / ~ `` (`ESC`) key.
+- **Dedicated Jump Key (`L`):** Rebound jump from `/` to `L` so switching weapons with `/ + A/D` no longer triggers accidental jumps.
+- **Toggleable Map (`;`):** Changed map viewing from hold-to-view to a single-press toggle (press `;`, `.`, or `ESC` again to close the map without triggering the pause menu).
+- **Revamped Menu Layout (`Options` & `About`):** Added `About` and `Options` submenus, moving all settings into `Options` for a cleaner, compact main and pause menu.
+- **Persistent Volume Control (`0–9`):** Added an in-game master volume setting (`Options → volume`) adjustable with `A` / `D` and saved in EEPROM across reboots.
+- **FPS Counter (`fps 0 / 1`):** Added an optional real-time FPS overlay in the top-right corner toggled via `Options`.
+- **Improved Story Text Readability:** Scaled up the font size by x1.5 in the intro and outro screens.
+---
 
-This game got some attention on 4chan: [1](https://archive.li/Yzcwt), [2](https://archive.li/xY4ia), [3](https://archive.li/tFWrL).
+## Controls
 
-- [why this game is special](#why-this-game-is-special)
-- [stats and comparisons (for version 1.0)](#stats-and-comparisons-for-version-10)
-- [manifesto](#manifesto)
-- [FAQ](#faq)
-- [code guide](#code-guide)
-- [contributing](#contributing)
-- [usage rights](#usage-rights)
+### In-Game
 
-## Why this game is special
+| Key | Action |
+| :--- | :--- |
+| **`E` / `S`** | Move Forward / Backward |
+| **`A` / `D`** | Turn Left / Right |
+| **`.` + `A` / `D`** | Strafe Left / Right |
+| **`.` + `E` / `S`** | Look Up / Down (when `look 1` or `2` is enabled) |
+| **`,` (Comma)** | Fire / Melee (`Action A`) |
+| **`L`** | Jump |
+| **`/` + `A` / `D`** | Switch Weapon (Previous / Next) |
+| **`;` (Semicolon)** | Toggle Level Map (`;`, `.`, or `ESC` to close) |
+| **`` ` `` / `~` (`ESC`)** | Open Pause Menu |
+| **Gyroscope** | Tilt/turn device to aim (when `gyro 1` is enabled) |
 
-- **Completely public domain (CC0) free softare, free culture, libre game** for the benefit of all living beings in the Universe, **no conoditions on use whatsoever**. **All art is original** work and licensed CC0 (as well as code).
-- **100% non-commercial**, free of any ads, spyware, microtransactions, corporate logos, planned obsolescence etc.
-- **Extemely low HW demands** (much less than Doom, no GPU, no FPU, just kilobytes of RAM and storage).
-- **Suckless, KISS, minimal, simple**, short code (~10000 LOC).
-- **Extremely portable**. So far officially ported to and tested on:
-  - GNU/Linux PC: SDL, csfml, terminal
-  - Winshit XP SDL
-  - Browser
-  - Pokitto (220 x 116, 48 MHz ARM, 36 KB RAM, 256 KB flash)
-  - Gamebino Meta (80 x 64, 48 MHz ARM, 32 KB RAM, 256 KB flash)
-  - Ringo/MAKERphone (160 x 128, 160 MHz ARM, 520 KB RAM, 4 MB flash)
-  - ESPboy (128 x 128, 160 MHz)
-  - unofficial [bare metal Raspberry Pi port](https://github.com/msx80/anarch-baremetalpi) by msx80
-- Has **completely NO external dependencies**, not even rendering or IO, that is left to each platform's frontend, but each frontend is very simple. Uses **no dynamic heap allocation** (no malloc).
-- Can fit into **less than 256 kb** (including all content, textures etc.).
-- Uses **no build system**, can typically be compiled with a single run of compiler (**single compilation unit**).
-- **Works without any file IO**, i.e. can work without config files, save files, **all content and configs are part of the source code**.
-- **Doesn't use any floating point**, everything is integer math (good for platforms without FPU).
-- Written in **pure C99**, also a **subset of C++** (i.e. runs as C++ as well, good for systems that are hard C++ based).
-- Made to **last for centuries** without maintenance.
-- Goes beyond technical design and also **attempts to avoid possible cultural dependencies and barriers** (enemies are only robots, no violence on living beings).
-- **Created with only free software** (GNU/Linux, GIMP, Audacity, gcc, Vim, ...).
-- **Single compilation unit** (only one .c file to compile, very fast and simple). No build systems.
-- Uses a **custom-made 256 color palette** (but can run on platforms with fever colors, even just two).
-- **Well documented and commented code**, written with tinkering and remixing in mind.
-- Has the oldschool feel of games like **Doom** or **Wolf3D**.
+### Menus & Level Summary
 
-## Stats and comparisons (for version 1.0)
+| Key | Action |
+| :--- | :--- |
+| **`E` / `S`** | Navigate Menu Up / Down |
+| **`,` (Comma)** | Select / Toggle Option |
+| **`A` / `D`** | Change Level (`play`) or Adjust Volume (`0–9`) |
+| **`.`** or **`` ` `` / `~` (`ESC`)** | Back / Close Submenu |
+| **`A`** *(Level Complete screen)* | Continue Without Saving |
+| **`D`** *(Level Complete screen)* | Save Progress & Continue to Next Level |
 
-source code stats (80 column wrapping, a lot of empty lines):
+---
 
-| file                                  | LOC     | file size |
-| --------------------------------------| ------- | --------- |
-| game.h (main game logic)              | 4979    | 140 KB    |
-| raycastlib.h (ray casting library)    | 2058    | 64 KB     |
-| images.h, levels.h, sounds.h (assets) | 3868    | 340 KB    |
-| settings.h, constants.h               | 1088    | 36 KB     |
-| main_sdl.c (SDL frontend)             | 498     | 16 KB     |
-| **total (cloc of all sources)**       | 14402   | 672 KB    |
-| Doom source code                      | 38000   | 1.6 MB    |
-| Wolf 3D source code                   | 25000   | 916 KB    |
+## Build Instructions (PlatformIO / pioarduino)
 
-compiled:
+### 1. Build & Flash via USB-C
+1. Open the project folder in **VS Code** or **VSCodium** with the **PlatformIO** (or **pioarduino**) extension installed.
+2. Build the firmware (`Ctrl + Alt + B`) or upload it directly to your Cardputer ADV via USB-C (`Ctrl + Alt + U`).
 
-| binary               | size                                       | target FPS         | resolution | RAM usage (total)  |
-| -------------------- | ------------------------------------------ | ------------------ | ---------- | ------------------ |
-| GNU/Linux, SDL       | 196 KB (gcc), 184 KB (clang), 184 KB (tcc) | 60                 | 700 * 512  | ~40 MB             |
-| GNU/Linux, terminal  | 184 KB (gcc), 176 KB (clang), 176 KB (tcc) | 30                 | 127 * 42   | ~5 MB              |
-| Pokitto              | 180 KB                                     | 35 (overclock), 22 | 110 * 88   | < 32 KB            |
-| Gamebuino Meta       | 215 KB                                     | 18                 | 80 * 64    | < 32 KB            |
-| Ringo (MAKERphone)   | 1.3 MB                                     | 35                 | 160 * 128  |                    |
-| ESPboy               | 376 KB                                     | 22                 | 128 * 128  |                    |
-| browser              | 884 KB (whole output)                      | 35                 | 512 * 320  | ~20 MB             |
+### 2. Binary for M5Launcher (App Only)
+After building, the standalone application binary is located at:
+```text
+.pio/build/m5stack-cardputer-adv/firmware.bin
+```
+Copy this file to your SD card to launch the game via **M5Launcher** (flashed at offset `0x10000`).
 
-system requirements:
+### 3. Merged Binary for M5Burner (Full Flash Image)
+To generate a single merged `.bin` image (including bootloader and partition table) for flashing from address `0x0` via **M5Burner** or **esptool**, run the following command in the **PlatformIO Terminal**:
 
-| type               | Anarch                           | Wolf 3D                     | Doom                       |
-| ------------------ | -------------------------------- | --------------------------- | -------------------------- |
-| CPU                | ~40 MHz, 32 bit                  | Intel 286, ~10 MHz 16 bit   | Intel 386, ~40 MHz, 32 bit |
-| RAM                | 32 KB                            | 528 KB                      | 4 MB                       |
-| storage            | 200 KB                           | 8 MB                        | 12 MB                      |
-| display            | 60 x 32, 8 colors, double buffer | ?                           | ?                          |
-| additional         | 7 buttons, frame buffer          | HDD, frame buffer           | HDD, frame buffer          |
+```bash
+pio pkg exec -p tool-esptoolpy -- esptool.py --chip esp32s3 merge_bin -o Anarch_ADV_v1.01d-f_m5burner.bin --flash_mode dio --flash_size 8MB 0x0 .pio\build\m5stack-cardputer-adv\bootloader.bin 0x8000 .pio\build\m5stack-cardputer-adv\partitions.bin 0x10000 .pio\build\m5stack-cardputer-adv\firmware.bin
+```
 
-features:
+*(Windows PowerShell alternative if `pio` is not in your system `PATH`):*
+```powershell
+& "\$env:USERPROFILE\.platformio\penv\Scripts\pio.exe" pkg exec -p tool-esptoolpy -- esptool.py --chip esp32s3 merge_bin -o Anarch_ADV_v1.01d-f_m5burner.bin --flash_mode dio --flash_size 8MB 0x0 .pio\build\m5stack-cardputer-adv\bootloader.bin 0x8000 .pio\build\m5stack-cardputer-adv\partitions.bin 0x10000 .pio\build\m5stack-cardputer-adv\firmware.bin
+```
 
-| type                          | Anarch                           | Wolf 3D           | Doom              |
-| ----------------------------- | -------------------------------- | ----------------- | ----------------- |
-| levels                        | 10                               | 60 (10 shareware) | 27 (9 shareware)  |
-| variable floor/ceiling height | yes                              | no                | yes               |
-| engine                        | ray casting                      | ray casting       | BSP               |
-| movement inertia              | no                               | no                | yes               |
-| head/weapon bobbing           | yes                              | no                | yes               |
-| shearing (up/down look)       | yes                              | no                | no                |
-| non-square based levels       | no                               | no                | yes               |
-| jumping                       | yes                              | no                | no                |
-| weapons                       | 6                                | 4                 | 8                 |
-| enemy types                   | 7                                | 9                 | 10                |
-| ammo types                    | 3                                | 1                 | 4                 |
-| armor                         | no                               | no                | yes               |
-| difficulty levels             | no                               | 4                 | 5                 |
+---
 
+## Credits & License
 
+- **Original Game:** [Anarch](https://gitlab.com/drummyfish/anarch) by Miloslav Číž (drummyfish) - Public Domain (`CC0 1.0`).
+- **ESP8266 / ESPboy Port:** Based on [ESPboy-edu/ESPboy_Anarch](https://github.com/ESPboy-edu/ESPboy_Anarch).
+- **Original Cardputer Port:** Based on [TheBricktop/Anarch-Cardputer](https://github.com/TheBricktop/Anarch-Cardputer).
+- **License:** Distributed under the **Contextual Copyleft AI (CCAI) License v1.0** (see `LICENSE` for details).
+
+**Project Lineage:** **Anarch** -> **Anarch ESP8266 / ESPboy Port** -> **Anarch Cardputer Port** -> **Anarch Cardputer ADV Port** (we are here).
