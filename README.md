@@ -1,7 +1,8 @@
 # Anarch - M5Stack Cardputer ADV Port
 ![](media/logo_big.png)
 
-A port of **Anarch** (an open-source Doom-like FPS by [drummyfish](https://gitlab.com/drummyfish/anarch)) adapted and enhanced for the **M5Stack Cardputer ADV**.
+A port of **Anarch** (an open-source Doom-like FPS by [drummyfish](https://gitlab.com/drummyfish/anarch)) adapted and enhanced for the **M5Stack Cardputer ADV**. Based on the fork of Anarch-Cardputer by [TheBricktop](https://github.com/TheBricktop/Anarch-Cardputer). All credits are listed below.
+
 
 ---
 
@@ -91,8 +92,8 @@ pio pkg exec -p tool-esptoolpy -- esptool.py --chip esp32s3 merge_bin -o Anarch_
 ## Credits & License
 
 - **Original Game:** [Anarch](https://gitlab.com/drummyfish/anarch) by Miloslav Číž (drummyfish) - Public Domain (`CC0 1.0`).
-- **ESP8266 / ESPboy Port:** Based on [ESPboy-edu/ESPboy_Anarch](https://github.com/ESPboy-edu/ESPboy_Anarch).
-- **Original Cardputer Port:** Based on [TheBricktop/Anarch-Cardputer](https://github.com/TheBricktop/Anarch-Cardputer).
+- **ESP8266 / ESPboy Port:** [ESPboy-edu/ESPboy_Anarch](https://github.com/ESPboy-edu/ESPboy_Anarch).
+- **Original Cardputer Port:** [TheBricktop/Anarch-Cardputer](https://github.com/TheBricktop/Anarch-Cardputer).
 - **License:** Distributed under the **Contextual Copyleft AI (CCAI) License v1.0** (see `LICENSE` for details).
 
 **Project Lineage:** **Anarch** -> **Anarch ESP8266 / ESPboy Port** -> **Anarch Cardputer Port** -> **Anarch Cardputer ADV Port** (we are here).
