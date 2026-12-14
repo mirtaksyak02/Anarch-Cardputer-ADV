@@ -25,7 +25,7 @@ A port of **Anarch** (an open-source Doom-like FPS by [drummyfish](https://gitla
 - **Scrollable & Circular Menus:** Added a 4-item scrolling window and infinite wrap-around navigation so long menus never clip off the `240×135` display.
 - **Dedicated Pause Key (`ESC`):** Rebound the pause menu trigger from `S + /` to the standalone `` ` / ~ `` (`ESC`) key.
 - **Dedicated Jump Key (`L`):** Rebound jump from `/` to `L` so switching weapons with `/ + A/D` no longer triggers accidental jumps.
-- **Toggleable Map (`;`):** Changed map viewing from hold-to-view to a single-press toggle (press `;`, `.`, or `ESC` again to close the map without triggering the pause menu).
+- **Toggleable Map (`;`):** Changed map viewing from hold-to-view to a single-press toggle (press `;`, `.`, or `ESC` again to close the map).
 - **Revamped Menu Layout (`Options` & `About`):** Added `About` and `Options` submenus, moving all settings into `Options` for a cleaner, compact main and pause menu.
 - **Persistent Volume Control (`0–9`):** Added an in-game master volume setting (`Options -> volume`) adjustable with `A` / `D` and saved in EEPROM across reboots.
 - **FPS Counter (`fps 0 / 1`):** Added an optional real-time FPS overlay in the top-right corner toggled via `Options`.
